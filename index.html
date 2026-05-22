@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I'm So Sorry, My Love ❤️</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background sparkles / floaters -->
+    <div id="particle-container"></div>
+
+    <!-- Music/Chime Box -->
+    <div class="audio-control" id="audioToggleBtn" title="Play Sweet Melody">
+        <svg class="music-icon" viewBox="0 0 24 24" width="24" height="24">
+            <path fill="currentColor" d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+        </svg>
+        <span>Sweet Chimes</span>
+    </div>
+
+    <!-- Main Container -->
+    <main class="main-card">
+        <!-- Floating hearts/stars inside card -->
+        <div class="card-glow"></div>
+
+        <!-- Section 1: Intro -->
+        <section id="sec-intro" class="card-section active">
+            <div class="avatar-container">
+                <img src="apology_bunny.png" alt="Apology Bunny" class="apology-bunny-img">
+            </div>
+            <h1 class="main-title">Hey, my favorite person...</h1>
+            <p class="subtitle">I know you're upset with me, and it breaks my heart. I made this just to say how incredibly sorry I am.</p>
+            <button class="btn btn-primary" onclick="goToSection('sec-letter')">Read my letter ✉️</button>
+        </section>
+
+        <!-- Section 2: Love Letter -->
+        <section id="sec-letter" class="card-section">
+            <h2 class="section-title Pacifico">Dear Beautiful,</h2>
+            <div class="letter-box">
+                <p class="letter-p">I hate it when we're not okay. Seeing you angry or upset makes me realize how much you mean to me and how empty things feel when there's distance between us.</p>
+                <p class="letter-p">I didn't mean to hurt you or make you feel that way. Please know that my intention is always to make you happy, even if I fail or mess up sometimes. You deserve the absolute best, and I promise to do better, listen closer, and love you harder.</p>
+                <p class="letter-p">I hope you can look past my mistake and see how truly sorry I am. You are my whole world.</p>
+            </div>
+            <div class="btn-group">
+                <button class="btn btn-secondary" onclick="goToSection('sec-intro')">Back</button>
+                <button class="btn btn-primary" onclick="goToSection('sec-reasons')">Sweet Reminders ✨</button>
+            </div>
+        </section>
+
+        <!-- Section 3: Reminders & Promises -->
+        <section id="sec-reasons" class="card-section">
+            <h2 class="section-title">My Promises & Thoughts</h2>
+            <p class="subtitle-small">Click each card to reveal what's inside</p>
+            
+            <div class="cards-grid">
+                <div class="flip-card" onclick="flipCard(this)">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <span class="card-emoji">💝</span>
+                            <h3>Why I Love You</h3>
+                        </div>
+                        <div class="flip-card-back">
+                            <p>You make every single day brighter, your smile is my favorite sight, and you are my safest place in this world.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flip-card" onclick="flipCard(this)">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <span class="card-emoji">🤝</span>
+                            <h3>My Promise</h3>
+                        </div>
+                        <div class="flip-card-back">
+                            <p>To listen, communicate better, value your feelings, and never take your beautiful presence for granted.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flip-card" onclick="flipCard(this)">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <span class="card-emoji">🌟</span>
+                            <h3>Our Future</h3>
+                        </div>
+                        <div class="flip-card-back">
+                            <p>I want us to grow stronger through every storm. I cannot wait to create a million more memories with you.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn btn-secondary" onclick="goToSection('sec-letter')">Back</button>
+                <button class="btn btn-primary" onclick="goToSection('sec-interact')">Send a Hug 🤗</button>
+            </div>
+        </section>
+
+        <!-- Section 4: Interactive Apology / Hugs -->
+        <section id="sec-interact" class="card-section">
+            <h2 class="section-title">Anger Meltdown Machine</h2>
+            <p class="subtitle">Please send me some virtual hugs to melt away the anger!</p>
+            
+            <div class="progress-container">
+                <div class="progress-label">Anger Level: <span id="anger-val">100</span>%</div>
+                <div class="progress-bar">
+                    <div id="anger-fill" class="progress-fill" style="width: 100%"></div>
+                </div>
+            </div>
+
+            <div class="hug-counter-box">
+                <span class="hug-emoji">🤗</span>
+                <div>Hugs Received: <strong id="hug-count">0</strong></div>
+            </div>
+
+            <div class="interaction-buttons">
+                <button class="btn btn-accent" id="hugBtn" onclick="sendHug()">Send Virtual Hug</button>
+                <button class="btn btn-secondary" id="tickleBtn" onclick="tickleBunny()">Tickle Me</button>
+            </div>
+
+            <div id="bunny-reaction" class="reaction-text">He's waiting for your hugs...</div>
+
+            <div class="btn-group">
+                <button class="btn btn-secondary" onclick="goToSection('sec-reasons')">Back</button>
+                <button class="btn btn-primary" id="nextToDecision" onclick="goToSection('sec-decision')" style="display: none;">The Final Verdict 💖</button>
+            </div>
+        </section>
+
+        <!-- Section 5: The Ultimate Decision -->
+        <section id="sec-decision" class="card-section">
+            <h2 class="section-title Pacifico">Will you forgive me?</h2>
+            <p class="subtitle" id="decision-subtitle">I'm waiting with my fingers crossed... 🤞</p>
+            
+            <div class="decision-box">
+                <button class="btn btn-primary btn-lg" id="yesBtn" onclick="acceptApology()">Yes, I forgive you! ❤️</button>
+                <button class="btn btn-danger btn-lg" id="noBtn">No 😢</button>
+            </div>
+
+            <!-- Success message (hidden initially) -->
+            <div id="success-message" class="success-box">
+                <h3 class="Pacifico">Yay! Thank You! 🎉</h3>
+                <p>You have made me the happiest person alive. I promise to hold you tight and make it up to you! ❤️</p>
+                <div class="love-multiplier">Love Multiplier: <span id="love-val">1000x</span></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        Made with ❤️ for my beautiful fiance
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
